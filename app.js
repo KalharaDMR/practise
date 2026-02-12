@@ -13,5 +13,19 @@ class Student {
     }
 }
 
+function createCounter() {
+    let count = 0;
+
+    return function () {
+        count++;
+        console.log("Counter:", count);
+    };
+}
+
+const counter = createCounter();
+counter();
+counter();
+
+
 const s1 = new Student("Ramesh", 75);
 s1.checkPass();
