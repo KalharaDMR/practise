@@ -22,6 +22,19 @@ function createCounter() {
     };
 }
 
+function simulateAsyncOperation(callback) {
+    console.log("Processing...");
+    setTimeout(() => {
+        console.log("Operation Complete");
+        callback();
+    }, 2000);
+}
+
+simulateAsyncOperation(() => {
+    console.log("Callback executed");
+});
+
+
 const counter = createCounter();
 counter();
 counter();
