@@ -30,6 +30,21 @@ function simulateAsyncOperation(callback) {
     }, 2000);
 }
 
+function checkResult(marks) {
+    return new Promise((resolve, reject) => {
+        if (marks >= 50) {
+            resolve("Student Passed");
+        } else {
+            reject("Student Failed");
+        }
+    });
+}
+
+checkResult(80)
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+
+
 simulateAsyncOperation(() => {
     console.log("Callback executed");
 });
